@@ -264,7 +264,7 @@ details p { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-2); }
 .stats li { padding: 18px 16px 20px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
 .stat__n { font-family: var(--f-display); font-size: clamp(30px, 4vw, 42px); line-height: 1; }
 .stat__l { font-size: 14px; color: var(--ink-2); line-height: 1.4; }
-.stats li:nth-child(5) .stat__n { color: var(--acc-t); }
+.stats li:nth-child(1) .stat__n { color: var(--acc-t); }
 
 .chart { margin: 40px 0 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--ink); border-radius: 3px; box-shadow: var(--sh); }
 .chart figcaption { font-family: var(--f-label); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 14px; }
