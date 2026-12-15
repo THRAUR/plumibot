@@ -49,23 +49,44 @@
 <main id="main">
 
 <section class="hero" id="top" aria-labelledby="hero-h">
-  <div class="wrap hero__grid">
-    <div class="hero__text">
-      <p class="eyebrow"><span class="eyebrow__bar" aria-hidden="true"></span>A real product · built solo</p>
+  <div class="wrap hero__stage">
+    <figure class="win hero__film">
+      <div class="win__bar" aria-hidden="true">
+        <span class="win__close"></span>
+        <span class="win__title">Plumi’s room</span>
+        <span class="win__grip"></span>
+      </div>
+      <picture>
+        <source media="(max-width: 900px)" srcset="assets/img/hero-room-phone-780.webp" width="780" height="455">
+        <img class="hero__img" src="assets/img/hero-room-1100.webp" srcset="assets/img/hero-room-1100.webp 1100w, assets/img/hero-room-1560.webp 1560w" sizes="(max-width: 1248px) 75vw, 900px" width="1100" height="592" alt="Plumi, PlumiBot’s pigeon mascot, working at a small old computer in a cosy room at night, with city lights outside the window." fetchpriority="high" decoding="async">
+      </picture>
+      <figcaption class="hero__cap">Still from PlumiBot’s own 3D film</figcaption>
+    </figure>
+
+    <div class="hero__card">
+      <p class="eyebrow"><span class="eyebrow__bar" aria-hidden="true"></span>Live product · built solo</p>
       <h1 id="hero-h">One message in.<br>Every language out.</h1>
-      <p class="lede">PlumiBot is a translation bot for LINE, the main chat app in Taiwan, Japan and Thailand.</p>
-      <ul class="facts">
-        <li><span class="facts__k">What</span><span>Re-posts each message in every language the group speaks.</span></li>
-        <li><span class="facts__k">Real</span><span><b>12,432</b> messages · <b>232</b> people · <b>78</b> group chats</span></li>
-        <li><span class="facts__k">Who</span><span>Arthur Danzin, alone: bot, website, dashboards, payments.</span></li>
+      <p class="lede">PlumiBot is a translation bot for LINE, the main chat app in Taiwan, Japan and Thailand. It re-posts each message in every language the group uses.</p>
+      <p class="hero__by"><svg class="px hero__by-px" aria-hidden="true"><use href="#s-head"/></svg><span>Designed, built and run by <b>Arthur Danzin</b>, alone<span class="hero__by-more">: the bot, the website, the payments, the dashboards</span>.</span></p>
+    </div>
+
+    <div class="hero__nums">
+      <p class="hero__nums-k">Real use since March 2026</p>
+      <ul>
+        <li><b>12,432</b><span>messages</span></li>
+        <li><b>232</b><span>people</span></li>
+        <li><b>78</b><span>group chats</span></li>
       </ul>
     </div>
-    <div class="hero__art" aria-hidden="true">
-      <span class="hero__trail"></span>
-      <svg class="px hero__bird hero__bird--a"><use href="#s-fly1"/></svg>
-      <svg class="px hero__bird hero__bird--b"><use href="#s-fly2"/></svg>
-      <span class="hero__langs"><span>EN</span><span lang="zh-Hant">繁中</span><span lang="ja">日本語</span><span lang="th">ไทย</span></span>
-    </div>
+  </div>
+
+  <div class="wrap">
+    <a class="hero__cue" href="#mapwin">
+      <span class="hero__cue-bird" aria-hidden="true"><svg class="px hero__bird hero__bird--a"><use href="#s-fly1"/></svg><svg class="px hero__bird hero__bird--b"><use href="#s-fly2"/></svg></span>
+      <span class="hero__cue-t">Next: follow one message</span>
+      <span class="hero__cue-line" aria-hidden="true"></span>
+      <span class="hero__cue-arrow" aria-hidden="true"></span>
+    </a>
   </div>
 </section>
 
@@ -300,7 +321,7 @@
     <h2 id="proof-h">In use, every day</h2>
     <p class="sec__lede">Read from production on 15 Dec 2026. Totals only: no names, no messages.</p>
     <ul class="stats">
-      <li><span class="stat__n">1.6 s</span><span class="stat__l">median reply · 98% under 3 s</span></li>
+      <li><span class="stat__n">1.6<span class="stat__u"> s</span></span><span class="stat__l">median reply · 98% under 3 s</span></li>
       <li><span class="stat__n">99.7%</span><span class="stat__l">1,997 of 2,003 translations went through in 14 days</span></li>
       <li><span class="stat__n">8,707</span><span class="stat__l">automated tests</span></li>
       <li><span class="stat__n">790</span><span class="stat__l">messages in one group on the busiest day, 9 Dec</span></li>
