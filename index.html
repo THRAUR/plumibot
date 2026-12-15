@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PlumiBot — a LINE translation bot, designed and built by Arthur Danzin</title>
+<meta name="description" content="PlumiBot translates LINE group chats into every language the group uses. Arthur Danzin designed, built and runs it alone: bot, website, dashboards, payments and operations.">
+<meta name="author" content="Arthur Danzin">
+<link rel="canonical" href="https://thraur.github.io/plumibot/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thraur.github.io/plumibot/">
+<meta property="og:site_name" content="Arthur Danzin — projects">
+<meta property="og:title" content="PlumiBot: a LINE translation bot built and run by one person">
+<meta property="og:description" content="A live product on a tiny budget: 12,432 messages translated for 232 people. Follow one message through the whole system. By Arthur Danzin.">
+<meta property="og:image" content="https://thraur.github.io/plumibot/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="PlumiBot: one message in, every language out. A pixel-art chat window with an English message translated into Chinese and Japanese.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8F6F1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5JWz2pFlxEjBn60lOlhminb3At6YloWzeus5DqPU7W8='; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" href="assets/img/plumi-mark-96.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.className+=' js';</script>
+<script src="assets/map.js" defer></script>
+</head>
+<body>
+
+<svg class="sprites" aria-hidden="true" focusable="false">
+  <symbol id="s-head" viewBox="0 0 16 16"><path fill="#1A1813" d="M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM7 5h2v1h-2zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h1v1h-1zM12 14h1v1h-1zM4 15h8v1h-8z"/><path fill="#734F2E" d="M5 2h6v1h-6zM3 3h10v1h-10zM2 4h1v1h-1zM7 4h2v1h-2zM13 4h1v1h-1zM7 6h2v1h-2zM7 7h2v1h-2z"/><path fill="#F0D19B" d="M3 4h4v1h-4zM9 4h4v1h-4zM2 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM13 6h1v1h-1zM3 7h4v1h-4zM9 7h4v1h-4z"/><path fill="#353536" d="M3 5h2v1h-2zM10 5h2v1h-2zM3 6h3v1h-3zM10 6h3v1h-3z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM12 5h1v1h-1zM4 9h2v1h-2zM10 9h2v1h-2zM4 10h1v1h-1zM11 10h1v1h-1z"/><path fill="#5A3C20" d="M2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1z"/><path fill="#8E8A8B" d="M3 8h10v1h-10zM3 9h1v1h-1zM6 9h4v1h-4zM12 9h1v1h-1zM3 10h1v1h-1zM6 10h4v1h-4zM12 10h1v1h-1zM3 11h4v1h-4zM9 11h4v1h-4zM3 12h3v1h-3zM10 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z"/><path fill="#1A1813" d="M5 10h1v1h-1zM10 10h1v1h-1z"/><path fill="#F5A021" d="M7 11h2v1h-2zM6 12h4v1h-4z"/><path fill="#E07A10" d="M7 13h2v1h-2z"/><path fill="#70686B" d="M4 14h1v1h-1zM11 14h1v1h-1z"/></symbol>
+  <symbol id="s-fly1" viewBox="0 0 20 16"><path fill="#1A1813" d="M10 0h3v1h-3zM9 1h1v1h-1zM13 1h1v1h-1zM8 2h1v1h-1zM13 2h1v1h-1zM3 3h3v1h-3zM8 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM6 4h2v1h-2zM12 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM10 6h5v1h-5zM0 7h1v1h-1zM15 7h1v1h-1zM1 8h1v1h-1zM16 8h2v1h-2zM0 9h1v1h-1zM3 9h1v1h-1zM18 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM16 10h2v1h-2zM2 11h2v1h-2zM13 11h2v1h-2zM5 12h1v1h-1zM13 12h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM5 15h9v1h-9z"/><path fill="#8E8A8B" d="M10 1h3v1h-3zM9 2h4v1h-4zM9 3h3v1h-3zM8 4h4v1h-4zM8 5h3v1h-3zM8 6h2v1h-2zM6 7h9v1h-9zM4 8h12v1h-12zM4 9h10v1h-10zM17 9h1v1h-1zM4 10h9v1h-9z"/><path fill="#734F2E" d="M3 4h3v1h-3zM2 5h5v1h-5zM3 6h4v1h-4zM4 7h2v1h-2z"/><path fill="#F0D19B" d="M1 6h2v1h-2zM3 7h1v1h-1zM2 8h2v1h-2z"/><path fill="#353536" d="M1 7h1v1h-1z"/><path fill="#FFFFFF" d="M2 7h1v1h-1z"/><path fill="#F5A021" d="M1 9h2v1h-2z"/><path fill="#70686B" d="M14 9h3v1h-3zM13 10h3v1h-3zM4 11h9v1h-9z"/><path fill="#E07A10" d="M2 10h1v1h-1z"/><path fill="#F8F6F1" d="M6 12h7v1h-7zM6 13h1v1h-1zM8 13h3v1h-3zM6 14h2v1h-2zM9 14h1v1h-1zM11 14h2v1h-2z"/><path fill="#E0915E" d="M12 13h1v1h-1z"/></symbol>
+  <symbol id="s-fly2" viewBox="0 0 20 16"><path fill="#1A1813" d="M3 3h3v1h-3zM2 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM7 5h5v1h-5zM0 6h1v1h-1zM12 6h4v1h-4zM0 7h1v1h-1zM16 7h1v1h-1zM1 8h1v1h-1zM17 8h2v1h-2zM0 9h1v1h-1zM3 9h1v1h-1zM8 9h5v1h-5zM18 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM7 10h1v1h-1zM13 10h1v1h-1zM15 10h2v1h-2zM2 11h2v1h-2zM7 11h1v1h-1zM13 11h2v1h-2zM5 12h1v1h-1zM7 12h1v1h-1zM12 12h3v1h-3zM5 13h1v1h-1zM7 13h5v1h-5zM14 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM5 15h9v1h-9z"/><path fill="#734F2E" d="M3 4h3v1h-3zM2 5h5v1h-5zM3 6h5v1h-5zM4 7h2v1h-2z"/><path fill="#F0D19B" d="M1 6h2v1h-2zM3 7h1v1h-1zM2 8h2v1h-2z"/><path fill="#8E8A8B" d="M8 6h4v1h-4zM6 7h10v1h-10zM4 8h13v1h-13zM4 9h4v1h-4zM13 9h1v1h-1zM17 9h1v1h-1zM4 10h3v1h-3zM8 10h5v1h-5zM8 11h5v1h-5zM8 12h4v1h-4z"/><path fill="#353536" d="M1 7h1v1h-1z"/><path fill="#FFFFFF" d="M2 7h1v1h-1z"/><path fill="#F5A021" d="M1 9h2v1h-2z"/><path fill="#70686B" d="M14 9h3v1h-3zM14 10h1v1h-1zM4 11h3v1h-3z"/><path fill="#E07A10" d="M2 10h1v1h-1z"/><path fill="#F8F6F1" d="M6 12h1v1h-1zM6 13h1v1h-1zM12 13h1v1h-1zM6 14h2v1h-2zM9 14h1v1h-1zM11 14h2v1h-2z"/><path fill="#E0915E" d="M13 13h1v1h-1z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="menubar">
+  <div class="menubar__in">
+    <a class="brand" href="#top" aria-label="PlumiBot, by Arthur Danzin. Back to top"><svg class="px brand__px" aria-hidden="true"><use href="#s-head"/></svg><span class="brand__t"><span>PlumiBot</span><small>by Arthur Danzin</small></span></a>
+    <span class="menubar__mid">Case study · PlumiBot v2.70.6</span>
+    <a class="menubar__out" href="https://www.plumibot.com/">plumibot.com <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow"><span class="eyebrow__bar" aria-hidden="true"></span>A real product · built solo</p>
+      <h1 id="hero-h">One message in.<br>Every language out.</h1>
+      <p class="lede">PlumiBot is a translation bot for LINE, the main chat app in Taiwan, Japan and Thailand.</p>
+      <ul class="facts">
+        <li><span class="facts__k">What</span><span>Re-posts each message in every language the group speaks.</span></li>
+        <li><span class="facts__k">Real</span><span><b>12,432</b> messages · <b>232</b> people · <b>78</b> group chats</span></li>
+        <li><span class="facts__k">Who</span><span>Arthur Danzin, alone: bot, website, dashboards, payments.</span></li>
+      </ul>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <span class="hero__trail"></span>
+      <svg class="px hero__bird hero__bird--a"><use href="#s-fly1"/></svg>
+      <svg class="px hero__bird hero__bird--b"><use href="#s-fly2"/></svg>
+      <span class="hero__langs"><span>EN</span><span lang="zh-Hant">繁中</span><span lang="ja">日本語</span><span lang="th">ไทย</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="mapsec" aria-labelledby="map-h">
+  <div class="wrap">
+    <div class="win win--map" id="mapwin">
+      <div class="win__bar">
+        <span class="win__close" aria-hidden="true"></span>
+        <h2 class="win__title" id="map-h">Follow one message</h2>
+        <span class="win__grip" aria-hidden="true"></span>
+      </div>
+      <div class="map__tabs" role="group" aria-label="Show a flow on the map">
+        <button type="button" data-flow="message" aria-pressed="true">Message</button>
+        <button type="button" data-flow="payment" aria-pressed="false">Payment</button>
+        <button type="button" data-flow="jobs" aria-pressed="false"><span class="t-long">Scheduled </span>jobs</button>
+        <button type="button" data-flow="screens" aria-pressed="false"><span class="t-long">Three </span>screens</button>
+      </div>
+
+      <div class="map" id="map">
+        <svg class="map__wires" aria-hidden="true" focusable="false"></svg>
+
+        <div class="node node--chat" data-node="line">
+          <div class="chat__bar">
+            <button type="button" class="chat__open" data-open="line" aria-controls="card-line"><span class="node__k">LINE</span> <span class="chat__name">“Taipei weekend”</span></button>
+            <span class="chat__langs" aria-label="Group languages: English, Traditional Chinese, Japanese">EN · 繁中 · 日本語</span>
+          </div>
+          <ol class="chat__log" aria-label="Example chat. The names are made up.">
+            <li class="msg" data-x="0">
+              <span class="msg__who">John Doe</span>
+              <p class="bubble">Wang Xiaoming, dinner at 7 tonight? I booked the hot pot place near Taipei 101.</p>
+            </li>
+            <li class="msg msg--bot" data-x="0">
+              <span class="msg__who">PlumiBot</span>
+              <div class="bubble bubble--bot">
+                <p lang="zh-Hant"><span class="tag">繁體中文</span>王小明，今晚七點一起吃晚餐嗎？我訂了台北101附近的火鍋店。</p>
+                <p lang="ja"><span class="tag">日本語</span>王小明、今夜7時に夕食はどう？台北101の近くの火鍋のお店を予約したよ。</p>
+              </div>
+            </li>
+            <li class="msg" data-x="1">
+              <span class="msg__who" lang="zh-Hant">王小明</span>
+              <p class="bubble" lang="zh-Hant">好啊！七點見。</p>
+            </li>
+            <li class="msg msg--bot" data-x="1">
+              <span class="msg__who">PlumiBot</span>
+              <div class="bubble bubble--bot">
+                <p><span class="tag">English</span>Sounds good! See you at 7.</p>
+                <p lang="ja"><span class="tag">日本語</span>いいね！7時に会おう。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="map__col map__col--top">
+          <button type="button" class="node" data-node="website" data-open="website" aria-controls="card-website"><span class="node__k">Website</span><span class="node__s">plumibot.com</span><span class="node__st" aria-hidden="true"></span></button>
+          <button type="button" class="node" data-node="mini" data-open="mini" aria-controls="card-mini"><span class="node__k">Mini App</span><span class="node__s">account, in LINE</span><span class="node__st" aria-hidden="true"></span></button>
+          <button type="button" class="node" data-node="console" data-open="console" aria-controls="card-console"><span class="node__k">Ground Control</span><span class="node__s">my console</span><span class="node__st" aria-hidden="true"></span></button>
+        </div>
+
+        <button type="button" class="node node--hub" data-node="koyeb" data-open="koyeb" aria-controls="card-koyeb">
+          <span class="node__k">Koyeb</span>
+          <span class="node__s">the server · Singapore</span>
+          <span class="hub__chips" aria-hidden="true"><span>Python</span><span>Flask</span><span>1 GB</span></span>
+          <span class="node__st" aria-hidden="true"></span>
+        </button>
+
+        <div class="map__col map__col--bottom">
+          <button type="button" class="node" data-node="cron" data-open="cron" aria-controls="card-cron"><span class="node__k">cron-job.org</span><span class="node__s">the alarm clock</span><span class="node__st" aria-hidden="true"></span></button>
+          <button type="button" class="node" data-node="telegram" data-open="telegram" aria-controls="card-telegram"><span class="node__k">Telegram</span><span class="node__s">my alerts</span><span class="node__st" aria-hidden="true"></span></button>
+        </div>
+
+        <div class="map__col map__col--right">
+          <button type="button" class="node" data-node="redis" data-open="redis" aria-controls="card-redis"><span class="node__k">Upstash Redis</span><span class="node__s">short-term memory</span><span class="node__st" aria-hidden="true"></span></button>
+          <button type="button" class="node" data-node="supabase" data-open="supabase" aria-controls="card-supabase"><span class="node__k">Supabase</span><span class="node__s">the database</span><span class="node__st" aria-hidden="true"></span></button>
+          <button type="button" class="node" data-node="openrouter" data-open="openrouter" aria-controls="card-openrouter"><span class="node__k">OpenRouter</span><span class="node__s">the AI models</span><span class="node__st" aria-hidden="true"></span></button>
+          <button type="button" class="node" data-node="stripe" data-open="stripe" aria-controls="card-stripe"><span class="node__k">Stripe</span><span class="node__s">payments</span><span class="node__st" aria-hidden="true"></span></button>
+        </div>
+
+        <div class="traveller" aria-hidden="true"><svg class="px"><use href="#s-fly1"/></svg></div>
+      </div>
+
+      <div class="map__foot">
+        <p class="map__now" aria-hidden="true"><span class="now__n"></span><span class="now__t"></span></p>
+        <ol class="steps" data-steps="message" aria-label="Message flow">
+          <li>John Doe writes in a LINE group.</li>
+          <li>LINE passes it to my server, which checks LINE’s signature.</li>
+          <li>The database checks the group’s plan and how much it has left. Recent translations are cached in Redis.</li>
+          <li>OpenRouter sends it to the AI model that plan pays for.</li>
+          <li>The reply lands in the chat: one block per language, with names in a spelling each reader can read.</li>
+        </ol>
+        <ol class="steps" data-steps="payment" aria-label="Payment flow">
+          <li>A visitor picks a plan on the website. My server opens a Stripe checkout in the phone’s own browser.</li>
+          <li>Stripe tells the server, in a signed message, that the payment went through.</li>
+          <li>The server writes the plan to the database. The group is upgraded.</li>
+          <li>A sale alert reaches my phone. Every hour the server also asks Stripe directly and flags any mismatch.</li>
+        </ol>
+        <ol class="steps" data-steps="jobs" aria-label="Scheduled jobs flow">
+          <li>cron-job.org wakes the server on a schedule: 8 jobs.</li>
+          <li>The server reads the day’s totals, checks its own health and has a sample of translations scored by an AI judge.</li>
+          <li>The digest lands on my phone in Telegram.</li>
+        </ol>
+        <ol class="steps" data-steps="screens" aria-label="Three screens">
+          <li>The website explains and sells, in 14 languages.</li>
+          <li>Inside LINE, the Mini App signs customers in to their account: usage, billing, group settings.</li>
+          <li>Ground Control, my console, lets me run all of it. All three use the same server and database.</li>
+        </ol>
+        <div class="map__bottom">
+          <p class="map__note">Real median: <b>1.6 s</b> from message in to reply out. Slowed down here so you can follow it.</p>
+          <span class="clock" aria-hidden="true"><span class="clock__k">Real time</span><span class="clock__v">0.00 s</span></span>
+          <button type="button" class="btn btn--small replay" hidden>Replay</button>
+        </div>
+      </div>
+    </div>
+    <p class="map__hint">Tap any part of the map to see what it is, why I chose it, and one real number.</p>
+
+    <div class="pop" id="pop" role="dialog" aria-labelledby="pop-h" hidden>
+      <div class="win__bar">
+        <button type="button" class="pop__close" aria-label="Close"></button>
+        <h3 class="win__title" id="pop-h" tabindex="-1"></h3>
+        <span class="win__grip" aria-hidden="true"></span>
+      </div>
+      <div class="pop__body"></div>
+    </div>
+
+    <div class="cards" id="cards">
+      <h3 class="cards__h">Every part, in plain words</h3>
+      <article class="card" id="card-line">
+        <h4>LINE <small>the chat app</small></h4>
+        <dl>
+          <dt>What it is</dt><dd>The chat app. PlumiBot sits in the group like any other member.</dd>
+          <dt>Why I chose it</dt><dd>My users are already there. Replies are free but pushed messages are limited, so the bot only ever replies.</dd>
+          <dt>One number</dt><dd class="card__num">0 of 200 monthly push messages used</dd>
+        </dl>
+        <details><summary>For engineers</summary><p>Every webhook carries an HMAC signature that is checked before anything else, and the webhook answers at once while translation runs on thread pools. A reply whose token expired is dropped, never re-sent as a push.</p></details>
+      </article>
+      <article class="card" id="card-koyeb">
+        <h4>Koyeb <small>the server</small></h4>
+        <dl>
+          <dt>What it is</dt><dd>The one small server that runs everything. It redeploys itself every time I push code.</dd>
+          <dt>Why I chose it</dt><dd>One small machine in Singapore, next to the database. I moved it from Tokyo on 16 Oct 2026, after Tokyo’s routing started dropping about half of requests.</dd>
+          <dt>One number</dt><dd class="card__num">About 200 MB of its 1 GB memory in use</dd>
+        </dl>
+        <details><summary>For engineers</summary><p>Docker, Python 3.11, Flask on gunicorn: 1 worker × 4 threads, with separate thread pools for translation, database and network work. On shutdown it waits up to 25 s for translations in flight.</p></details>
+      </article>
+      <article class="card" id="card-supabase">
+        <h4>Supabase <small>the database</small></h4>
+        <dl>
+          <dt>What it is</dt><dd>The database: plans, allowances, usage, groups and the names people go by.</dd>
+          <dt>Why I chose it</dt><dd>A real Postgres database, with access rules on every table, in the same city as the server.</dd>
+          <dt>One number</dt><dd class="card__num">78 ms typical database time</dd>
+        </dl>
+        <details><summary>For engineers</summary><p>Row-level security on every table, a small connection pool, and a fallback to local storage if Postgres is unreachable, so the bot degrades instead of crashing.</p></details>
+      </article>
+      <article class="card" id="card-redis">
+        <h4>Upstash Redis <small>short-term memory</small></h4>
+        <dl>
+          <dt>What it is</dt><dd>Short-term memory: recent translations, counters and rate limits.</dd>
+          <dt>Why I chose it</dt><dd>It saves repeat work, and if it disappears the bot carries on from its own memory.</dd>
+          <dt>One number</dt><dd class="card__num">About 70% fewer commands since v2.59, to stay on the free tier</dd>
+        </dl>
+        <details><summary>For engineers</summary><p>The cache key holds everything that shapes a translation (text, languages, context, mentions), so one chat’s answer is never served to another. Counters are one command each instead of a four-command transaction.</p></details>
+      </article>
+      <article class="card" id="card-openrouter">
+        <h4>OpenRouter <small>the AI models</small></h4>
+        <dl>
+          <dt>What it is</dt><dd>One door to many AI models. The chat’s plan decides which model answers.</dd>
+          <dt>Why I chose it</dt><dd>Google suspended my direct API key in July 2026. Since v2.10 every AI call goes through one gateway, so no single vendor can switch the bot off.</dd>
+          <dt>One number</dt><dd class="card__num">About US$0.04 of AI per 1,000 text messages</dd>
+        </dl>
+        <details><summary>For engineers</summary><p>Gemini 2.5 Flash-Lite for text, a stronger multimodal model for photos and voice, and a non-Google model only when the main one is unreachable. Safety refusals are final: a blocked message is never re-sent to another model. The prompt never contains the group’s member list.</p></details>
+      </article>
+      <article class="card" id="card-stripe">
+        <h4>Stripe <small>payments</small></h4>
+        <dl>
+          <dt>What it is</dt><dd>Payments: monthly plans, a one-time Trip Pass, 3 to 12 months paid at once, credits and refunds.</dd>
+          <dt>Why I chose it</dt><dd>Checkout opens the phone’s real browser, so Apple Pay and Google Pay work. The server ignores any payment message it can’t verify.</dd>
+          <dt>One number</dt><dd class="card__num">141 checkouts opened by robots in 9 days, until only a real visit could open one</dd>
+        </dl>
+        <details><summary>For engineers</summary><p>Signed webhooks; every handler is safe to run twice because Stripe retries for days. An hourly job asks Stripe directly and alerts on any mismatch, and contract tests replay real signed payloads.</p></details>
+      </article>
+      <article class="card" id="card-cron">
+        <h4>cron-job.org <small>the alarm clock</small></h4>
+        <dl>
+          <dt>What it is</dt><dd>An outside alarm clock that calls the server on a schedule.</dd>
+          <dt>Why I chose it</dt><dd>Free, and the server stays simple: no job runner of its own, just endpoints that need a secret.</dd>
+          <dt>One number</dt><dd class="card__num">8 scheduled jobs</dd>
+        </dl>
+        <details><summary>For engineers</summary><p>Daily and weekly digests, a health check, plan-expiry reminders, a translation quality scan, a LINE research digest, a weekly guide writer and a warm-up that also saves the public stats.</p></details>
+      </article>
+      <article class="card" id="card-telegram">
+        <h4>Telegram <small>my alerts</small></h4>
+        <dl>
+          <dt>What it is</dt><dd>My operations channel: digests, sale alerts and a live feed.</dd>
+          <dt>Why I chose it</dt><dd>Problems come to my phone. I don’t have to go looking for them.</dd>
+          <dt>One number</dt><dd class="card__num">3 digests: daily, weekly and LINE research</dd>
+        </dl>
+        <details><summary>For engineers</summary><p>It also takes commands, so I can pause digests or pick the home page’s seasonal film from my phone.</p></details>
+      </article>
+      <article class="card" id="card-website">
+        <h4>Website <small>plumibot.com</small></h4>
+        <dl>
+          <dt>What it is</dt><dd>plumibot.com: features, pricing, guides and a public changelog.</dd>
+          <dt>Why I chose it</dt><dd>People check the price before they add a bot. Prices show in the visitor’s own currency; the charge is in NT$.</dd>
+          <dt>One number</dt><dd class="card__num">14 languages</dd>
+        </dl>
+        <details><summary>For engineers</summary><p>Server-rendered Flask templates from one set of pages and one catalogue per language, a strict Content-Security-Policy, and precompiled CSS, so there is no Node in production.</p></details>
+      </article>
+      <article class="card" id="card-mini">
+        <h4>Mini App <small>account, inside LINE</small></h4>
+        <dl>
+          <dt>What it is</dt><dd>A page inside LINE that signs you in, and an account page for usage, billing and group settings.</dd>
+          <dt>Why I chose it</dt><dd>No password to invent: LINE already knows who you are.</dd>
+          <dt>One number</dt><dd class="card__num">Shipped in v2.28, 24 Aug 2026</dd>
+        </dl>
+        <details><summary>For engineers</summary><p>A LINE MINI App (LIFF) that hands a verified sign-in to the web account area. No customer door leads to the founder console.</p></details>
+      </article>
+      <article class="card" id="card-console">
+        <h4>Ground Control <small>my console</small></h4>
+        <dl>
+          <dt>What it is</dt><dd>My founder console: inbox, chats, money, usage, growth, broadcasts, health and settings.</dd>
+          <dt>Why I chose it</dt><dd>One place to see what happened and act on it, from my phone.</dd>
+          <dt>One number</dt><dd class="card__num">9 screens, rebuilt in v2.62 (7 Dec 2026)</dd>
+        </dl>
+        <details><summary>For engineers</summary><p>To anyone not signed in it answers exactly like a missing page, so it can’t be found by guessing. Passkey sign-in. It follows Folio, a design system I built for it.</p></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow__bar" aria-hidden="true"></span>Proof</p>
+    <h2 id="proof-h">In use, every day</h2>
+    <p class="sec__lede">Read from production on 15 Dec 2026. Totals only: no names, no messages.</p>
+    <ul class="stats">
+      <li><span class="stat__n">1.6 s</span><span class="stat__l">median reply · 98% under 3 s</span></li>
+      <li><span class="stat__n">99.7%</span><span class="stat__l">1,997 of 2,003 translations went through in 14 days</span></li>
+      <li><span class="stat__n">8,707</span><span class="stat__l">automated tests</span></li>
+      <li><span class="stat__n">790</span><span class="stat__l">messages in one group on the busiest day, 9 Dec</span></li>
+      <li><span class="stat__n">12,432</span><span class="stat__l">messages translated since March 2026</span></li>
+      <li><span class="stat__n">232</span><span class="stat__l">people signed up</span></li>
+      <li><span class="stat__n">78</span><span class="stat__l">group chats translated</span></li>
+      <li><span class="stat__n">40</span><span class="stat__l">languages switched on, of 126 it can translate</span></li>
+    </ul>
+
+    <figure class="chart">
+      <figcaption>Messages translated per month, 2026</figcaption>
+      <ol class="bars">
+        <li><span class="bar"></span><span class="bar__v">151</span><span class="bar__m">Mar</span></li>
+        <li><span class="bar"></span><span class="bar__v">159</span><span class="bar__m">Apr</span></li>
+        <li><span class="bar"></span><span class="bar__v">1,393</span><span class="bar__m">May</span></li>
+        <li><span class="bar"></span><span class="bar__v">313</span><span class="bar__m">Jun</span></li>
+        <li><span class="bar"></span><span class="bar__v">779</span><span class="bar__m">Jul</span></li>
+        <li><span class="bar"></span><span class="bar__v">660</span><span class="bar__m">Aug</span></li>
+        <li><span class="bar"></span><span class="bar__v">1,519</span><span class="bar__m">Sep</span></li>
+        <li><span class="bar"></span><span class="bar__v">1,814</span><span class="bar__m">Oct</span></li>
+        <li class="bar--best"><span class="bar"></span><span class="bar__v"><span class="bar__tag">Busiest month</span>3,482</span><span class="bar__m">Nov</span></li>
+        <li class="bar--part"><span class="bar"></span><span class="bar__v">2,162</span><span class="bar__m">Dec<span class="vh"> (to 15 Dec)</span></span></li>
+      </ol>
+      <p class="chart__note">December counts to the 15th.</p>
+    </figure>
+    <p class="fine">The 6 translations that didn’t go through were chats where nobody had chosen a language yet. Reply time is measured on the server, from LINE’s message arriving to the reply leaving, across 199 replies on 13–15 Dec.</p>
+  </div>
+</section>
+
+<section class="sec sec--sunk" id="screens" aria-labelledby="screens-h">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow__bar" aria-hidden="true"></span>The product</p>
+    <h2 id="screens-h">What people see</h2>
+    <p class="sec__lede">A website in 14 languages for visitors, an account page for customers, and a console for me. These are real screens.</p>
+    <div class="shots" tabindex="0" aria-label="Screenshots, scroll sideways on a phone">
+      <figure class="shot shot--home">
+        <div class="win"><div class="win__bar"><span class="win__close" aria-hidden="true"></span><span class="win__title">plumibot.com</span><span class="win__grip" aria-hidden="true"></span></div>
+          <img src="assets/img/home-desktop-800.webp" srcset="assets/img/home-desktop-800.webp 800w, assets/img/home-desktop-1600.webp 1600w" sizes="(min-width: 900px) 760px, 86vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The plumibot.com home page: a pixel-font headline, Every group chat, fluent in 126 languages, over a 3D film of Plumi the pigeon at a desk in a cosy room.">
+        </div>
+        <figcaption>plumibot.com, live. The home page opens on a short 3D film that changes with the seasons.</figcaption>
+      </figure>
+      <figure class="shot shot--phone">
+        <div class="phone"><img src="assets/img/home-phone-390.webp" srcset="assets/img/home-phone-390.webp 390w, assets/img/home-phone-780.webp 780w" sizes="(min-width: 900px) 250px, 60vw" width="780" height="1688" loading="lazy" decoding="async" alt="The same home page on a phone, with the Add on LINE button and the live count of LINE friends."></div>
+        <figcaption>The same page on a phone.</figcaption>
+      </figure>
+      <figure class="shot shot--console">
+        <div class="win win--dark"><div class="win__bar"><span class="win__close" aria-hidden="true"></span><span class="win__title">Ground Control</span><span class="win__grip" aria-hidden="true"></span></div>
+          <img src="assets/img/console-800.webp" srcset="assets/img/console-800.webp 800w, assets/img/console-1600.webp 1600w" sizes="(min-width: 900px) 560px, 86vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Ground Control, the founder console: a sidebar with Home, Inbox, Chats, Money, Usage, Growth, Broadcast, Health and Settings, cards for messages, active chats, revenue and AI spend, a list of what needs attention and a messages-per-day chart. The numbers are hidden.">
+        </div>
+        <figcaption>Ground Control, my console, running on made-up demo data: names invented, numbers hidden.</figcaption>
+      </figure>
+      <figure class="shot shot--changelog">
+        <div class="win"><div class="win__bar"><span class="win__close" aria-hidden="true"></span><span class="win__title">Changelog</span><span class="win__grip" aria-hidden="true"></span></div>
+          <img src="assets/img/changelog-700.webp" srcset="assets/img/changelog-700.webp 700w, assets/img/changelog-1400.webp 1400w" sizes="(min-width: 900px) 560px, 86vw" width="1400" height="918" loading="lazy" decoding="async" alt="The public changelog: a wall of cards, each showing a release number, its date and a picture of the change.">
+        </div>
+        <figcaption>The public changelog: one card and one page per release.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="decisions" aria-labelledby="decisions-h">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow__bar" aria-hidden="true"></span>How it works</p>
+    <h2 id="decisions-h">Six decisions behind it</h2>
+    <p class="sec__lede">In plain words first. Open “For engineers” for the detail.</p>
+    <ol class="decisions">
+      <li class="dec">
+        <h3><span class="dec__n">1</span>No sign-up form</h3>
+        <p>Your first message signs you up under your LINE name. No forms, no questions: write, and you’re translated.</p>
+        <details><summary>For engineers</summary><p>Since v2.56 (12 Nov 2026). Each person has one allowance across every chat they’re in (v2.32). A person has one name in any alphabet plus an optional second spelling, used for readers of another script.</p></details>
+      </li>
+      <li class="dec">
+        <h3><span class="dec__n">2</span>The low-cost model won</h3>
+        <p>I tested 11 AI models on real chats. The low-cost one translated as well as the expensive one and answered several times faster, so every plan uses it. Paying buys more messages, not a better sentence.</p>
+        <details><summary>For engineers</summary><p>Gemini 2.5 Flash-Lite for text, a stronger multimodal model for photos and voice. Nothing outside one router file may name a model, so a vendor swap is a config change.</p></details>
+      </li>
+      <li class="dec">
+        <h3><span class="dec__n">3</span>No single vendor can switch it off</h3>
+        <p>When Google suspended my direct AI key in July 2026, I moved every AI call behind one gateway, with a backup model from another company.</p>
+        <details><summary>For engineers</summary><p>OpenRouter since v2.10 (28 Jul 2026). The backup runs only on outages: a safety refusal is final and is never re-sent to another model, and the gateway’s own silent rerouting is turned off.</p></details>
+      </li>
+      <li class="dec">
+        <h3><span class="dec__n">4</span>The bot only replies</h3>
+        <p>LINE replies are free but pushed messages are limited, so PlumiBot never pushes. Its notices ride along on its replies.</p>
+        <details><summary>For engineers</summary><p>Push messages used this month: 0. Errors reach the group in every language it speaks, never as a raw provider error. The prompt never contains the group’s member list, so an injected instruction has no names to leak.</p></details>
+      </li>
+      <li class="dec">
+        <h3><span class="dec__n">5</span>Small on purpose</h3>
+        <p>One small server and free tiers where they are enough. Fixed costs are about US$18 a month, and the AI costs about 4 US cents per 1,000 messages.</p>
+        <details><summary>For engineers</summary><p>Koyeb eco-small: 0.5 vCPU, 1 GB, about 200 MB in use. Redis on Upstash’s free tier after cutting commands by about 70% (v2.59). Fixed cost from my notes: about NT$570 a month.</p></details>
+      </li>
+      <li class="dec">
+        <h3><span class="dec__n">6</span>Locked by default</h3>
+        <p>Every message from LINE and Stripe is signature-checked. Every database table has access rules switched on. My console looks like a missing page until I sign in with a passkey.</p>
+        <details><summary>For engineers</summary><p>Signed LINE and Stripe webhooks, a strict Content-Security-Policy, payment handlers that are safe to run twice, row-level security on every table, and a console that hides behind a passkey. Baseline set in v2.1 (12 Jun 2026).</p></details>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec--sunk" id="incident" aria-labelledby="incident-h">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow__bar" aria-hidden="true"></span>Running it</p>
+    <h2 id="incident-h">The bug that taught me to check</h2>
+    <div class="win win--note">
+      <div class="win__bar"><span class="win__close" aria-hidden="true"></span><span class="win__title">incident-note.txt</span><span class="win__grip" aria-hidden="true"></span></div>
+      <dl class="note">
+        <dt>What happened</dt>
+        <dd>A customer paid and got nothing, and nothing told me. An update to Stripe’s library had made the payment step crash on every event, from 27 Apr to 1 Nov 2026, and it crashed again before it could raise an alert.</dd>
+        <dt>What I did</dt>
+        <dd>Found it, fixed it in v2.42.1, proved the fix with a real retry from Stripe, then refunded the customer and apologised.</dd>
+        <dt>What guards it now</dt>
+        <dd>Every sale and every failed payment pings my phone. An hourly job asks Stripe directly and flags any mismatch. Tests replay Stripe’s real signed messages instead of hand-made ones.</dd>
+      </dl>
+    </div>
+    <p class="closing">Live Stripe payments today, and a system that tells me when it’s wrong.</p>
+  </div>
+</section>
+
+<section class="sec" id="timeline" aria-labelledby="timeline-h">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow__bar" aria-hidden="true"></span>Pace</p>
+    <h2 id="timeline-h">Shipped, release by release</h2>
+    <p class="sec__lede">664 commits and 70 releases since v2.0. Now at v2.70.6.</p>
+    <ol class="timeline">
+      <li><time datetime="2026-01-29">29 Jan 2026</time><p>First commit</p></li>
+      <li><time datetime="2026-03-04">4 Mar</time><p><b>v2.0</b> Database and usage tracking. Public in March</p></li>
+      <li><time datetime="2026-07-28">28 Jul</time><p><b>v2.10</b> Every AI call through one gateway</p></li>
+      <li><time datetime="2026-08-24">24 Aug</time><p><b>v2.28</b> LINE Mini App</p></li>
+      <li><time datetime="2026-10-16">16 Oct</time><p>Moved to Singapore, next to the database</p></li>
+      <li><time datetime="2026-11-01">1 Nov</time><p><b>v2.42.1</b> Payments fixed, hourly Stripe check</p></li>
+      <li><time datetime="2026-11-12">12 Nov</time><p><b>v2.56</b> No sign-up form: write and you’re translated</p></li>
+      <li><time datetime="2026-12-14">14 Dec</time><p><b>v2.68–2.70</b> Prices in the visitor’s currency, monthly recap, referral invite</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec credit" id="credit" aria-labelledby="credit-h">
+  <div class="wrap">
+    <div class="win win--credit">
+      <div class="win__bar"><span class="win__close" aria-hidden="true"></span><span class="win__title">About this project</span><span class="win__grip" aria-hidden="true"></span></div>
+      <div class="credit__body">
+        <svg class="px credit__px" aria-hidden="true"><use href="#s-head"/></svg>
+        <div>
+          <h2 id="credit-h">Designed and built by Arthur Danzin</h2>
+          <p>Claude Code was my pair programmer and wrote much of the code with me. I decided what PlumiBot does, how it looks and the rules it follows, and I run it and answer for it.</p>
+          <p>I’m looking for an entry-level role in AI or software engineering, product management, or business and operations, in Taiwan or remote.</p>
+          <p class="credit__btns">
+            <a class="btn" href="https://www.plumibot.com/">Visit plumibot.com</a>
+            <a class="btn btn--ghost" href="https://github.com/THRAUR/plumibot">Read the README</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-labelledby="more-h">
+      <h2 class="foot__h" id="more-h">More by Arthur</h2>
+      <ul class="more">
+        <li><a href="https://thraur.github.io/folio-releases/">Folio</a></li>
+        <li><a href="https://thraur.github.io/vigil/">Vigil</a></li>
+        <li><a href="https://thraur.github.io/plumibot/" aria-current="page">PlumiBot</a></li>
+        <li><a href="https://thraur.github.io/jaws-website/">Jaws website</a></li>
+      </ul>
+    </nav>
+    <p class="foot__fine">A static page: no tracking, no cookies. The example chat uses made-up names. PlumiBot’s code is private; this repository holds only this page.</p>
+  </div>
+</footer>
+
+</body>
+</html>
