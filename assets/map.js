@@ -108,7 +108,7 @@
       function tick(now) {
         if (t !== token) { res(); return; }
         var k = Math.min(1, (now - start) / ms);
-        showClock(from + (target - from) * Math.floor(k * 12) / 12);
+        showClock(from + (target - from) * k);
         if (k < 1) requestAnimationFrame(tick); else { showClock(target); res(); }
       }
       requestAnimationFrame(tick);
@@ -131,7 +131,7 @@
           var blocks = [].slice.call(m.querySelectorAll('.bubble--bot > p'));
           blocks.forEach(function (b, i) { if (i) b.classList.add('is-hidden'); });
           shown = blocks.slice(1).reduce(function (p, b) {
-            return p.then(function () { return wait(380, t); }).then(function () {
+            return p.then(function () { return wait(260, t); }).then(function () {
               b.classList.remove('is-hidden'); b.classList.add('is-new'); log.scrollTop = log.scrollHeight;
             });
           }, Promise.resolve());
@@ -165,7 +165,7 @@
   /* ---------- the traveller ---------- */
   function place(pt, right) {
     var TW = trav.offsetWidth, TH = trav.offsetHeight;
-    var x = Math.round((pt.x - TW / 2) / 2) * 2, y = Math.round((pt.y - TH / 2) / 2) * 2;
+    var x = Math.round(pt.x - TW / 2), y = Math.round(pt.y - TH / 2);
     trav.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     if (right !== null) trav.classList.toggle('is-right', right);
   }
@@ -180,17 +180,14 @@
       function tick(now) {
         if (t !== token) { rej(new Cancel()); return; }
         var k = Math.min(1, (now - start) / ms);
-        var q = Math.floor(k * 14) / 14; // move in steps, like a sprite
-        if (k === 1) q = 1;
-        if (q !== last) {
-          last = q;
-          var s = outward ? q : 1 - q;
-          var pt = p.getPointAtLength(s * L);
-          var ahead = p.getPointAtLength(clamp(s + (outward ? 0.03 : -0.03), 0, 1) * L);
-          var dx = ahead.x - pt.x;
-          place(pt, Math.abs(dx) > 0.5 ? dx > 0 : null);
-          travUse.setAttribute('href', (frame++ % 2) ? '#s-fly2' : '#s-fly1');
-        }
+        var q = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; // ease in and out
+        var s = outward ? q : 1 - q;
+        var pt = p.getPointAtLength(s * L);
+        var ahead = p.getPointAtLength(clamp(s + (outward ? 0.03 : -0.03), 0, 1) * L);
+        var dx = ahead.x - pt.x;
+        place(pt, Math.abs(dx) > 0.5 ? dx > 0 : null);
+        var f = Math.floor((now - start) / 110) % 2; // flap about nine times a second
+        if (f !== last) { last = f; travUse.setAttribute('href', f ? '#s-fly2' : '#s-fly1'); }
         if (k < 1) requestAnimationFrame(tick); else res();
       }
       requestAnimationFrame(tick);
@@ -296,6 +293,7 @@
   function play(flow) {
     var t = ++token;
     reset(flow);
+    map.classList.remove('is-done');
     if (reduce.matches) { STILL[flow](); if (flow === 'message') { showClock(1.6); setNow(FINAL); } return; }
     var run;
     if (flow === 'message') {
@@ -314,7 +312,7 @@
       if (flow !== 'message') nodes.line.classList.add('is-dim');
       run = ({ payment: runPayment, jobs: runJobs, screens: runScreens })[flow](t);
     }
-    run.then(function () { if (t === token) { setStep(flow, -1); setNow(flow === 'message' ? FINAL : 'Tap any part of the map to see what it is.'); replay.hidden = false; replay.setAttribute('data-flow', flow); } })
+    run.then(function () { if (t === token) { map.classList.add('is-done'); setStep(flow, -1); setNow(flow === 'message' ? FINAL : 'Tap any part of the map to see what it is.'); replay.hidden = false; replay.setAttribute('data-flow', flow); } })
        .catch(swallow);
   }
 
